@@ -176,5 +176,31 @@
     </div>
   </footer>
 
+  <script>
+    const searchForm = document.querySelector('header form');
+    const searchInput = document.querySelector('header input');
+    const cards = document.querySelectorAll('#words .row > div');
+
+    function filterCards() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      cards.forEach(card => {
+        const word = card.querySelector('.card-title').textContent.toLowerCase();
+        const meaning = card.querySelector('.flip-back').textContent.toLowerCase();
+        const match = word.includes(query) || meaning.includes(query);
+
+        card.classList.toggle('d-none', !match);
+      });
+    }
+
+    searchInput.addEventListener('input', filterCards);
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      filterCards();
+      document.getElementById('words').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+
 </body>
 </html>
