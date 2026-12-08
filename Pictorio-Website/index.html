@@ -9,19 +9,19 @@
 </head>
 <body>
 
-  <!-- Navbar -->
   <nav class="navbar navbar-expand-lg">
     <div class="container">
       <a class="navbar-brand fw-bold" href="#"><svg class="brand-icon" viewBox="0 0 40 40" role="img" aria-label="Open book"><path d="M20 13C16 10 11 9 5 10v20c6-1 11 0 15 3M20 13c4-3 9-4 15-3v20c-6-1-11 0-15 3M20 13v20M9 15c3 0 6 1 8 2M23 17c2-1 5-2 8-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Pictorio</a>
-      <div class="navbar-nav ms-auto">
+      <div class="navbar-nav flex-row flex-wrap ms-auto">
         <a class="nav-link active" href="#words">Words</a>
+        <a class="nav-link" href="#words" onclick="openModal(event)">+ Add Word</a>
+        <a class="nav-link" href="#quiz">Quiz</a>
         <a class="nav-link" href="#steps">How it works</a>
         <a class="nav-link" href="#about">About</a>
       </div>
     </div>
   </nav>
 
-  <!-- Welcome section -->
   <header class="hero-section text-center">
     <div class="container hero-content">
       <p class="hero-label">A little picture makes a big difference</p>
@@ -29,113 +29,65 @@
       <p class="hero-text"><span class="hero-highlight">You see new words. You understand them. You remember them.</span></p>
       <a class="hero-button" href="#words">Explore words <span aria-hidden="true">↓</span></a>
       <div class="search-box mx-auto">
-        <form class="input-group" action="#words">
-          <input type="text" class="form-control" placeholder="Search a word like Audacity..." aria-label="Search for a word">
+        <form class="input-group" id="searchForm">
+          <input type="text" class="form-control" id="searchInput" placeholder="Search a word like Audacity or Quixotic..." aria-label="Search for a word">
           <button class="btn" type="submit">Search</button>
         </form>
       </div>
     </div>
   </header>
 
-  <!-- Word Cards -->
   <section id="words">
     <div class="container">
       <h3 class="mb-4 fw-bold">Featured Words</h3>
-      <div class="row g-4">
+      <div class="row g-4" id="wordGrid"></div>
+    </div>
+  </section>
 
-        <!-- Card 1 -->
-        <div class="col-md-6 col-lg-3">
-          <label class="flip-card w-100">
-            <input type="checkbox" class="d-none">
-            <div class="flip-inner">
-              <div class="flip-front card">
-                <img src="https://i.postimg.cc/HxGfYK6J/N-Procrastination-ES-900x639.jpg" class="card-img-top" alt="Procrastinate">
-                <div class="card-body text-center">
-                  <h5 class="card-title fw-bold">PROCRASTINATE</h5>
-                  <small class="text-muted">Click card to flip</small>
-                </div>
-              </div>
-              <div class="flip-back card">
-                <span class="badge bg-warning text-dark mb-2">Verb</span>
-                <h5>Procrastinate</h5>
-                <p class="small word-meaning">To delay or put off doing something until later, especially out of laziness.</p>
-                <p class="small word-example">"I always procrastinate before starting my assignments."</p>
-              </div>
+  <section id="quiz" class="border-top">
+    <div class="container">
+      <h3 class="mb-4 fw-bold text-center">Take a Quiz</h3>
+      <div class="quiz-box mx-auto">
+
+        <div id="quizSetup">
+          <p class="quiz-sub mb-3">Test yourself randomly on the current wordset.</p>
+          <div class="row g-3 align-items-end">
+            <div class="col-sm-4">
+              <label class="form-label small mb-1" for="qCount">Questions</label>
+              <input type="number" class="form-control" id="qCount" min="1" max="24" value="5">
             </div>
-          </label>
+            <div class="col-sm-5">
+              <label class="form-label small mb-1" for="qMode">Quiz Type</label>
+              <select class="form-select" id="qMode">
+                <option value="mixed">Mixed (Picture &harr; Word)</option>
+                <option value="pic">Picture &rarr; Guess the Word</option>
+                <option value="word">Word &rarr; Pick the Picture</option>
+              </select>
+            </div>
+            <div class="col-sm-3">
+              <button class="btn green-btn w-100" onclick="startQuiz()">Start Quiz</button>
+            </div>
+          </div>
         </div>
 
-        <!-- Card 2 -->
-        <div class="col-md-6 col-lg-3">
-          <label class="flip-card w-100">
-            <input type="checkbox" class="d-none">
-            <div class="flip-inner">
-              <div class="flip-front card">
-                <img src="https://i.postimg.cc/QdwzmwG9/Whats-App-Image-2026-11-26-at-11-06-07.jpg" class="card-img-top" alt="Audacity">
-                <div class="card-body text-center">
-                  <h5 class="card-title fw-bold">AUDACITY</h5>
-                  <small class="text-muted">Click card to flip</small>
-                </div>
-              </div>
-              <div class="flip-back card">
-                <span class="badge bg-danger mb-2">Noun</span>
-                <h5>Audacity</h5>
-                <p class="small word-meaning">Bold, fearless, or shameless behavior that shocks other people.</p>
-                <p class="small word-example">"He had the audacity to walk in late without apologizing."</p>
-              </div>
-            </div>
-          </label>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="col-md-6 col-lg-3">
-          <label class="flip-card w-100">
-            <input type="checkbox" class="d-none">
-            <div class="flip-inner">
-              <div class="flip-front card">
-                <img src="https://i.postimg.cc/XNLDmp6N/Whats-App-Image-2026-11-26-at-11-06-19.jpg"  class="card-img-top" alt="Ephemeral">
-                <div class="card-body text-center">
-                  <h5 class="card-title fw-bold">EPHEMERAL</h5>
-                  <small class="text-muted">Click card to flip</small>
-                </div>
-              </div>
-              <div class="flip-back card">
-                <span class="badge bg-info text-dark mb-2">Adjective</span>
-                <h5>Ephemeral</h5>
-                <p class="small word-meaning">Lasting for a very short amount of time.</p>
-                <p class="small word-example">"Sunset colors are beautiful but ephemeral."</p>
-              </div>
-            </div>
-          </label>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="col-md-6 col-lg-3">
-          <label class="flip-card w-100">
-            <input type="checkbox" class="d-none">
-            <div class="flip-inner">
-              <div class="flip-front card">
-                <img src="https://i.postimg.cc/7hrDRhFh/Whats-App-Image-2026-11-26-at-11-06-38.jpg" class="card-img-top" alt="Serendipity">
-                <div class="card-body text-center">
-                  <h5 class="card-title fw-bold">SERENDIPITY</h5>
-                  <small class="text-muted">Click card to flip</small>
-                </div>
-              </div>
-              <div class="flip-back card">
-                <span class="badge bg-success mb-2">Noun</span>
-                <h5>Serendipity</h5>
-                <p class="small word-meaning">Finding something good or useful by pure chance when you weren't looking for it.</p>
-                <p class="small word-example">"Meeting my best friend on that train was pure serendipity."</p>
-              </div>
-            </div>
-          </label>
+        <div id="quizArea" class="d-none">
+          <div class="quiz-head d-flex justify-content-between align-items-center mb-4">
+            <span id="qStep"></span>
+            <span class="score-pill" id="qScore"></span>
+          </div>
+          <div id="qPrompt" class="text-center mb-4"></div>
+          <div id="qChoices" class="row g-3"></div>
+          <div id="qMsg" class="quiz-msg mt-3 d-none"></div>
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <button class="btn outline-btn btn-sm" onclick="resetQuiz()">Back</button>
+            <button class="btn green-btn d-none" id="nextBtn" onclick="nextQuestion()">Next Question</button>
+          </div>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- How It Works -->
   <section id="steps" class="border-top">
     <div class="container">
       <h3 class="mb-4 fw-bold text-center">How It Works</h3>
@@ -143,62 +95,439 @@
         <div class="col-md-3">
           <div class="p-3 border rounded">
             <h5>1. Search</h5>
-            <p class="small mb-0">Look up any difficult word.</p>
+            <p class="small mb-0">Browse or look up difficult words.</p>
           </div>
         </div>
         <div class="col-md-3">
           <div class="p-3 border rounded">
-            <h5>2. Visualize</h5>
-            <p class="small mb-0">See a picture that explains the vibe.</p>
+            <h5>2. Flip</h5>
+            <p class="small mb-0">Click a card to see its meaning and usage.</p>
           </div>
         </div>
         <div class="col-md-3">
           <div class="p-3 border rounded">
-            <h5>3. Flip</h5>
-            <p class="small mb-0">Click the card to read the meaning.</p>
+            <h5>3. Add</h5>
+            <p class="small mb-0">Click the + card to generate your own word card.</p>
           </div>
         </div>
         <div class="col-md-3">
           <div class="p-3 border rounded">
-            <h5>4. Remember</h5>
-            <p class="small mb-0">Lock the word into memory easily.</p>
+            <h5>4. Quiz</h5>
+            <p class="small mb-0">Test your memory matching words and pictures.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer id="about" class="py-3 text-center">
     <div class="container">
       <small>Pictorio — Built by Team WebWarrior</small>
     </div>
   </footer>
 
+  <div id="addModal" class="word-modal d-none" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      <h4 class="fw-bold mb-1">Add a New Word</h4>
+      <p class="small modal-sub mb-3">Fetches the meaning from Dictionary API and renders a matching illustration for this session.</p>
+      <form id="addForm">
+        <input type="text" class="form-control mb-3" id="newWord" placeholder="Enter any word (e.g. Petrichor)" required>
+        <button type="submit" class="btn green-btn w-100" id="addBtn">Add Word</button>
+      </form>
+      <p class="small mt-3 mb-0 status-msg" id="status"></p>
+      <p class="small mt-2 mb-0 cooldown-note" id="cooldownNote"></p>
+    </div>
+  </div>
+
   <script>
-    const searchForm = document.querySelector('header form');
-    const searchInput = document.querySelector('header input');
-    const cards = document.querySelectorAll('#words .row > div');
+    const COOLDOWN = 45;
+    const STYLE = 'simple clean flat editorial illustration, clear visual metaphor, warm soft colors, easy to understand at a glance, no text, no letters';
+    const aiPic = (prompt, seed) =>
+      `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt + ', ' + STYLE)}?width=600&height=420&nologo=true&seed=${seed}`;
 
-    function filterCards() {
-      const query = searchInput.value.trim().toLowerCase();
+    const spinnerSvg = (text) => `
+      <div class="img-loading">
+        <svg class="spinner" viewBox="0 0 44 44" aria-hidden="true">
+          <circle class="track" cx="22" cy="22" r="18"></circle>
+          <circle class="arc" cx="22" cy="22" r="18"></circle>
+        </svg>
+        <span>${text}</span>
+      </div>
+    `;
 
-      cards.forEach(card => {
-        const word = card.querySelector('.card-title').textContent.toLowerCase();
-        const meaning = card.querySelector('.flip-back').textContent.toLowerCase();
-        const match = word.includes(query) || meaning.includes(query);
+    const defaultWords = [
+      { word: 'Procrastinate', pos: 'Verb', meaning: 'To delay or put off doing something until later, especially out of laziness.', example: 'I always procrastinate before starting my assignments.', wiki: 'Hourglass' },
+      { word: 'Audacity', pos: 'Noun', meaning: 'Bold, fearless, or shameless behavior that shocks other people.', example: 'He had the audacity to walk in late without apologizing.', wiki: 'Tightrope walking' },
+      { word: 'Ephemeral', pos: 'Adjective', meaning: 'Lasting for a very short amount of time.', example: 'Sunset colors are beautiful but ephemeral.', wiki: 'Sunset' },
+      { word: 'Serendipity', pos: 'Noun', meaning: 'Finding something good or useful by pure chance when you were not looking for it.', example: 'Meeting my best friend on that train was pure serendipity.', wiki: 'Four-leaf clover' },
+      { word: 'Ubiquitous', pos: 'Adjective', meaning: 'Present, appearing, or found everywhere at the same time.', example: 'Smartphones have become ubiquitous in modern daily life.', wiki: 'Smartphone' },
+      { word: 'Cacophony', pos: 'Noun', meaning: 'A harsh, loud, and discordant mixture of clashing sounds.', example: 'A cacophony of car horns and sirens echoed down the street.', wiki: 'Traffic congestion' },
+      { word: 'Labyrinthine', pos: 'Adjective', meaning: 'Intricate, twisting, and confusing like a vast maze.', example: 'We got lost in the labyrinthine alleys of the old town.', wiki: 'Labyrinth' },
+      { word: 'Obfuscate', pos: 'Verb', meaning: 'To deliberately make something unclear or hard to understand.', example: 'The fine print seemed written to obfuscate the real fees.', wiki: 'Fog' },
+      { word: 'Sycophant', pos: 'Noun', meaning: 'A person who flatters someone important to gain personal advantage.', example: 'The ruler was surrounded by sycophants who praised every bad idea.', wiki: 'Jester' },
+      { word: 'Melancholy', pos: 'Noun', meaning: 'A feeling of deep, quiet, and thoughtful sadness.', example: 'Rain tapping on the window brought on a gentle melancholy.', wiki: 'Rain' },
+      { word: 'Magnanimous', pos: 'Adjective', meaning: 'Very generous or forgiving, especially toward a rival.', example: 'She was magnanimous in victory and praised her opponent.', wiki: 'Handshake' },
+      { word: 'Quixotic', pos: 'Adjective', meaning: 'Exceedingly idealistic, romantic, and unrealistic.', example: 'Building a castle out of glass in the desert felt quixotic.', wiki: 'Don Quixote' },
+      { word: 'Pernicious', pos: 'Adjective', meaning: 'Having a subtle, gradual, and deeply harmful effect over time.', example: 'Spreading rumors can have a pernicious impact on team trust.', wiki: 'Rust' },
+      { word: 'Esoteric', pos: 'Adjective', meaning: 'Understood by only a small group with specialized knowledge.', example: 'The lecture was full of esoteric references to medieval astronomy.', wiki: 'Astrolabe' },
+      { word: 'Recalcitrant', pos: 'Adjective', meaning: 'Stubbornly uncooperative and resistant to authority.', example: 'The recalcitrant mule refused to take another step up the hill.', wiki: 'Mule' },
+      { word: 'Sanguine', pos: 'Adjective', meaning: 'Optimistic and cheerful, especially in a difficult situation.', example: 'Despite the storm outside, he remained sanguine about the trip.', wiki: 'Rainbow' },
+      { word: 'Avarice', pos: 'Noun', meaning: 'Extreme, insatiable greed for wealth or material gain.', example: 'Blind avarice led the merchant to betray his oldest partners.', wiki: 'Gold coin' },
+      { word: 'Chiaroscuro', pos: 'Noun', meaning: 'Strong, dramatic contrast between bright light and deep shadow.', example: 'The painter used chiaroscuro to make the scene glow in the dark.', wiki: 'Chiaroscuro' },
+      { word: 'Mellifluous', pos: 'Adjective', meaning: 'Sweet, smooth, and musical; deeply pleasing to hear.', example: 'The cellist filled the hall with a warm, mellifluous melody.', wiki: 'Cello' },
+      { word: 'Iconoclast', pos: 'Noun', meaning: 'A person who attacks or rejects cherished beliefs or traditions.', example: 'As an iconoclast, the architect ignored every conventional rule.', wiki: 'Iconoclasm' },
+      { word: 'Languid', pos: 'Adjective', meaning: 'Slow, relaxed, and showing little desire for physical effort.', example: 'We spent a languid Sunday afternoon swinging in hammocks.', wiki: 'Hammock' },
+      { word: 'Voracious', pos: 'Adjective', meaning: 'Wanting or devouring great quantities of food or knowledge.', example: 'She is a voracious reader who finishes three novels every week.', wiki: 'Book' },
+      { word: 'Clandestine', pos: 'Adjective', meaning: 'Kept secret or done covertly, especially because it is forbidden.', example: 'The diplomats held a clandestine meeting past midnight.', wiki: 'Alley' },
+      { word: 'Venerable', pos: 'Adjective', meaning: 'Accorded deep respect because of great age, wisdom, or character.', example: 'Villagers gathered beneath the venerable banyan tree for council.', wiki: 'Banyan' }
+    ];
 
-        card.classList.toggle('d-none', !match);
+    localStorage.removeItem('pictorioWords');
+    localStorage.removeItem('pictorioWordsV2');
+
+    const badgeColors = { Verb: 'bg-warning text-dark', Noun: 'bg-danger', Adjective: 'bg-info text-dark', Adverb: 'bg-success' };
+    let customWords = JSON.parse(sessionStorage.getItem('pictorioSession') || '[]').filter(w => w.img && !w.loading);
+    let words = [...customWords, ...defaultWords];
+    let isFetching = false;
+
+    const grid = document.getElementById('wordGrid');
+    const searchInput = document.getElementById('searchInput');
+    const qCount = document.getElementById('qCount');
+    const addModal = document.getElementById('addModal');
+    const addBtn = document.getElementById('addBtn');
+    const statusEl = document.getElementById('status');
+    const cooldownNote = document.getElementById('cooldownNote');
+
+    function saveSession() {
+      try {
+        sessionStorage.setItem('pictorioSession', JSON.stringify(customWords.filter(w => w.img && !w.loading)));
+      } catch {}
+    }
+
+    function toDataUrl(blob) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.readAsDataURL(blob);
       });
     }
 
-    searchInput.addEventListener('input', filterCards);
+    function getWait() {
+      const last = Number(localStorage.getItem('pictorioLastGen') || 0);
+      return Math.max(0, COOLDOWN - Math.floor((Date.now() - last) / 1000));
+    }
 
-    searchForm.addEventListener('submit', (e) => {
+    function updateCooldown() {
+      const wait = getWait();
+      if (isFetching) return;
+      if (wait > 0) {
+        addBtn.disabled = true;
+        addBtn.textContent = `Wait ${wait}s`;
+        cooldownNote.textContent = `Pollinations AI allows 1 free image every ${COOLDOWN} seconds.`;
+      } else {
+        addBtn.disabled = false;
+        addBtn.textContent = 'Add Word';
+        cooldownNote.textContent = '';
+      }
+    }
+
+    setInterval(updateCooldown, 1000);
+
+    function openModal(e) {
+      if (e) e.preventDefault();
+      statusEl.textContent = '';
+      updateCooldown();
+      addModal.classList.remove('d-none');
+      document.getElementById('newWord').focus();
+    }
+
+    function closeModal() {
+      addModal.classList.add('d-none');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    async function loadStarterImages() {
+      showWords();
+      const titles = defaultWords.map(w => w.wiki).join('|');
+      const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(titles)}&prop=pageimages&pithumbsize=600&redirects=1&format=json&origin=*`;
+      try {
+        const data = await fetch(url).then(r => r.json());
+        const thumbs = {};
+        Object.values(data.query.pages).forEach(p => {
+          if (p.thumbnail) thumbs[p.title] = p.thumbnail.source;
+        });
+        (data.query.redirects || []).forEach(r => {
+          if (thumbs[r.to]) thumbs[r.from] = thumbs[r.to];
+        });
+        defaultWords.forEach(w => {
+          w.img = thumbs[w.wiki] || '';
+        });
+      } catch {}
+      showWords();
+    }
+
+    async function loadAiImage(item) {
+      const url = aiPic(item.prompt, Math.floor(Math.random() * 9999));
+      localStorage.setItem('pictorioLastGen', String(Date.now()));
+      updateCooldown();
+
+      try {
+        const res = await fetch(url);
+        const blob = await res.blob();
+        if (!res.ok || blob.size > 500000) {
+          item.loadText = 'AI busy, retrying in 45s...';
+          showWords();
+          setTimeout(() => {
+            if (customWords.includes(item)) loadAiImage(item);
+          }, (COOLDOWN + 1) * 1000);
+          return;
+        }
+        item.img = await toDataUrl(blob);
+        item.loading = false;
+        saveSession();
+        showWords();
+      } catch {
+        item.img = url;
+        item.loading = false;
+        saveSession();
+        showWords();
+      }
+    }
+
+    function showWords() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = words.filter(w =>
+        w.word.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q)
+      );
+
+      const addCard = `
+        <div class="col-md-6 col-lg-3">
+          <button type="button" class="add-card w-100" onclick="openModal()">
+            <span class="add-plus">+</span>
+            <span class="fw-bold">Add a New Word</span>
+            <small>Dictionary API + AI art</small>
+          </button>
+        </div>
+      `;
+
+      const wordCards = filtered.map(w => `
+        <div class="col-md-6 col-lg-3">
+          <label class="flip-card w-100">
+            <input type="checkbox" class="d-none">
+            <div class="flip-inner">
+              <div class="flip-front card">
+                ${w.loading || !w.img ? spinnerSvg(w.loadText || 'Loading image...') : `<img src="${w.img}" class="card-img-top" alt="${w.word}" loading="lazy">`}
+                <div class="card-body text-center">
+                  <h5 class="card-title fw-bold">${w.word.toUpperCase()}</h5>
+                  <small class="text-muted">Click card to flip</small>
+                </div>
+              </div>
+              <div class="flip-back card">
+                ${w.custom ? `<button type="button" class="del-btn" onclick="removeWord(event, '${w.word.replace(/'/g, "\\'")}')" title="Remove word">&times;</button>` : ''}
+                <span class="badge ${badgeColors[w.pos] || 'bg-secondary'} mb-2 align-self-start">${w.pos}</span>
+                <h5>${w.word}</h5>
+                <p class="small word-meaning">${w.meaning}</p>
+                <p class="small word-example">"${w.example}"</p>
+              </div>
+            </div>
+          </label>
+        </div>
+      `).join('');
+
+      grid.innerHTML = addCard + wordCards;
+      qCount.max = words.length;
+    }
+
+    function removeWord(e, name) {
       e.preventDefault();
-      filterCards();
+      e.stopPropagation();
+      customWords = customWords.filter(w => w.word !== name);
+      words = [...customWords, ...defaultWords];
+      saveSession();
+      showWords();
+    }
+
+    searchInput.addEventListener('input', showWords);
+    document.getElementById('searchForm').addEventListener('submit', e => {
+      e.preventDefault();
+      showWords();
       document.getElementById('words').scrollIntoView({ behavior: 'smooth' });
     });
+
+    document.getElementById('addForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (getWait() > 0) {
+        updateCooldown();
+        return;
+      }
+
+      const raw = document.getElementById('newWord').value.trim();
+      if (words.some(w => w.word.toLowerCase() === raw.toLowerCase())) {
+        statusEl.textContent = `"${raw}" is already in the dictionary.`;
+        return;
+      }
+
+      isFetching = true;
+      addBtn.disabled = true;
+      addBtn.textContent = 'Adding...';
+      statusEl.textContent = 'Looking up definition...';
+
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(raw)}`);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        const first = data[0].meanings[0];
+        const pos = first.partOfSpeech[0].toUpperCase() + first.partOfSpeech.slice(1);
+        const meaning = first.definitions[0].definition;
+        let example = `Using "${raw}" in a sentence helps remember it.`;
+
+        data[0].meanings.forEach(m => {
+          m.definitions.forEach(d => {
+            if (d.example && example.startsWith('Using "')) example = d.example;
+          });
+        });
+
+        const item = {
+          word: raw[0].toUpperCase() + raw.slice(1),
+          pos,
+          meaning,
+          example,
+          prompt: `clear visual scene illustrating the word ${raw}: ${meaning}`,
+          img: '',
+          loading: true,
+          loadText: 'Generating art...',
+          custom: true
+        };
+
+        customWords.unshift(item);
+        words = [...customWords, ...defaultWords];
+        showWords();
+        e.target.reset();
+        closeModal();
+        loadAiImage(item);
+      } catch {
+        statusEl.textContent = `Could not find "${raw}" in Dictionary API. Check the spelling.`;
+      }
+
+      isFetching = false;
+      updateCooldown();
+    });
+
+    let quiz = [], qIndex = 0, score = 0, locked = false;
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function startQuiz() {
+      const ready = words.filter(w => w.img && !w.loading);
+      if (ready.length < 4) return;
+      const count = Math.min(Math.max(1, parseInt(qCount.value) || 5), ready.length);
+      qCount.value = count;
+      const mode = document.getElementById('qMode').value;
+
+      quiz = shuffle(ready).slice(0, count).map(answer => ({
+        answer,
+        options: shuffle([answer, ...shuffle(ready.filter(w => w.word !== answer.word)).slice(0, 3)]),
+        type: mode === 'mixed' ? (Math.random() < 0.5 ? 'pic' : 'word') : mode
+      }));
+
+      qIndex = 0;
+      score = 0;
+      document.getElementById('quizSetup').classList.add('d-none');
+      document.getElementById('quizArea').classList.remove('d-none');
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = quiz[qIndex];
+      locked = false;
+      document.getElementById('qStep').textContent = `Question ${qIndex + 1} of ${quiz.length}`;
+      document.getElementById('qScore').textContent = `Score: ${score}`;
+      document.getElementById('qMsg').classList.add('d-none');
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.classList.add('d-none');
+      nextBtn.textContent = qIndex === quiz.length - 1 ? 'See Result' : 'Next Question';
+
+      if (q.type === 'pic') {
+        document.getElementById('qPrompt').innerHTML = `
+          <p class="quiz-sub mb-2">Which word matches this picture?</p>
+          <img src="${q.answer.img}" class="quiz-img" alt="Clue">
+        `;
+        document.getElementById('qChoices').innerHTML = q.options.map((o, i) => `
+          <div class="col-sm-6"><button class="quiz-btn w-100" onclick="checkAnswer(${i})">${o.word}</button></div>
+        `).join('');
+      } else {
+        document.getElementById('qPrompt').innerHTML = `
+          <p class="quiz-sub mb-1">Which picture matches this word?</p>
+          <h3 class="quiz-word mb-1">${q.answer.word}</h3>
+          <span class="badge ${badgeColors[q.answer.pos] || 'bg-secondary'}">${q.answer.pos}</span>
+        `;
+        document.getElementById('qChoices').innerHTML = q.options.map((o, i) => `
+          <div class="col-6">
+            <button class="quiz-pic-btn w-100" onclick="checkAnswer(${i})">
+              <img src="${o.img}" alt="Option">
+              <span class="pic-label d-none">${o.word}</span>
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function checkAnswer(chosen) {
+      if (locked) return;
+      locked = true;
+      const q = quiz[qIndex];
+      const buttons = document.querySelectorAll('#qChoices button');
+
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (q.options[i].word === q.answer.word) btn.classList.add('right');
+        else if (i === chosen) btn.classList.add('wrong');
+        const label = btn.querySelector('.pic-label');
+        if (label) label.classList.remove('d-none');
+      });
+
+      const msg = document.getElementById('qMsg');
+      if (q.options[chosen].word === q.answer.word) {
+        score++;
+        msg.innerHTML = `<strong>Correct!</strong> ${q.answer.word} — ${q.answer.meaning}`;
+      } else {
+        msg.innerHTML = `<strong>Not quite.</strong> ${q.answer.word} — ${q.answer.meaning}`;
+      }
+
+      msg.classList.remove('d-none');
+      document.getElementById('qScore').textContent = `Score: ${score}`;
+      document.getElementById('nextBtn').classList.remove('d-none');
+    }
+
+    function nextQuestion() {
+      qIndex++;
+      if (qIndex < quiz.length) {
+        showQuestion();
+      } else {
+        const pct = Math.round((score / quiz.length) * 100);
+        document.getElementById('qPrompt').innerHTML = `
+          <h3 class="quiz-word mb-2">Score: ${score} / ${quiz.length} (${pct}%)</h3>
+          <p class="quiz-sub mb-3">${pct >= 80 ? 'Great visual recall!' : 'Flip a few cards above and try another round.'}</p>
+          <button class="btn green-btn" onclick="startQuiz()">Play Again</button>
+        `;
+        document.getElementById('qChoices').innerHTML = '';
+        document.getElementById('qMsg').classList.add('d-none');
+        document.getElementById('nextBtn').classList.add('d-none');
+      }
+    }
+
+    function resetQuiz() {
+      document.getElementById('quizArea').classList.add('d-none');
+      document.getElementById('quizSetup').classList.remove('d-none');
+    }
+
+    loadStarterImages();
   </script>
 
 </body>
