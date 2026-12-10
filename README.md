@@ -1,7 +1,4 @@
-Pictorio
-
-========
-
+Pictorio - The Picture Dictionary
 
 
 Pictorio is a learning aid that helps people learn complicated words through pictures. It is a picture dictionary built to make harder, less everyday words easier to understand and actually remember, instead of just throwing walls of text definitions at the reader. Pictorio is developed by the Web Warriors team as our semester project for Web Application and Design at IIIT Lucknow.
@@ -146,11 +143,16 @@ How to Run
 
 
 
+Components used:-
 
+\-----------
 
-Team
+The components used are the bootstrap framework, native css, native javascript and HTML.
 
-\----
+Several different external APIs have been called including:-
+1. Pollination AI open source visual model
+2. Wikimedia images (API) for the starter set of words
+3. Dictionary API for the meaning of words
 
 
 
